@@ -2,8 +2,9 @@
   "name": "ud2-demo-ci",
   "version": "1.0.0",
   "description": "Proyecto demo para la UD2 de DevOps (CI con Node.js)",
-  "main": "src/calculadora.js",
+  "main": "src/server.js",
   "scripts": {
+    "start": "node src/server.js",
     "test": "jest"
   },
   "keywords": [
@@ -14,6 +15,9 @@
   ],
   "author": "Tu Nombre/Nombre del Centro",
   "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
   "devDependencies": {
     "jest": "^29.7.0"
   }
