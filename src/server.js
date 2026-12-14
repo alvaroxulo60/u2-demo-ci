@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 3000;
 app.use(morgan('combined'));
 
 // --- RUTAS DE MONITORIZACIÓN (Criterio e) ---
-ssapp.get('/health', (req, res) => {
+app.get('/health', (req, res) => {
   res.json({
     status: 'UP',
     timestamp: new Date(),
