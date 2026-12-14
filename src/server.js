@@ -3,6 +3,8 @@ const express = require('express');
 // Importamos nuestras funciones de la calculadora
 const { sumar, restar, multiplicar, dividir } = require('./calculadora');
 
+const morgan = require('morgan');
+
 // Creamos la aplicación de Express
 const app = express();
 // Definimos el puerto. Render nos lo dará en una variable de entorno,
@@ -12,16 +14,16 @@ const PORT = process.env.PORT || 3000;
 // --- MIDDLEWARES ---
 // Usamos 'morgan' con el formato 'combined' (estándar Apache).
 // Esto registrará automáticamente: IP, fecha, método, URL, estado, user-agent.
-//app.use(morgan('combined'));
+app.use(morgan('combined'));
 
 // --- RUTAS DE MONITORIZACIÓN (Criterio e) ---
-//ssapp.get('/health', (req, res) => {
-//  res.json({
-//    status: 'UP',
-//    timestamp: new Date(),
-//    uptime: process.uptime() // Segundos que lleva encendido el servidor
-//  });
-//});
+ssapp.get('/health', (req, res) => {
+  res.json({
+    status: 'UP',
+    timestamp: new Date(),
+    uptime: process.uptime() // Segundos que lleva encendido el servidor
+  });
+});
 
 // Definimos una ruta "Home" (/)
 app.get('/', (req, res) => {
